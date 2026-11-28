@@ -16,3 +16,8 @@ jobs:
           bash install.sh --manager apt --dry-run all
           bash install.sh --manager dnf --dry-run all
           bash install.sh --manager pacman --dry-run all
+      - name: Validate presets and catalog
+        run: |
+          bash install.sh --manager apt --preset fullstack --dry-run
+          bash install.sh --manager dnf --preset ai-lab --list
+          bash install.sh --manager pacman --preset ai-lab --dry-run

@@ -1,0 +1,4 @@
+bat
+fzf
+tmux
+chezmoi

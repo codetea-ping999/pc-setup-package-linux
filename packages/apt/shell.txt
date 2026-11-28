@@ -1,0 +1,5 @@
+# Supported distribution packages; bat command may be 'batcat'.
+bat
+fzf
+tmux
+chezmoi
