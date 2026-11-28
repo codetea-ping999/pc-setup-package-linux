@@ -1,0 +1,18 @@
+name: Validate setup
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Bash syntax
+        run: bash -n install.sh
+      - name: Preview every distro catalog
+        run: |
+          bash install.sh --manager apt --dry-run all
+          bash install.sh --manager dnf --dry-run all
+          bash install.sh --manager pacman --dry-run all
