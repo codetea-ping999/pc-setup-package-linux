@@ -1,0 +1,8 @@
+python
+python-pip
+python-pipx
+nodejs
+npm
+base-devel
+git-lfs
+shellcheck

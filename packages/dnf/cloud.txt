@@ -1,0 +1,2 @@
+awscli2
+ansible-core

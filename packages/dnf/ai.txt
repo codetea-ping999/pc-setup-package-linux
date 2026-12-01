@@ -1,0 +1,3 @@
+# Official repository packages only; Ollama is installed separately.
+python3-pip
+pipx
