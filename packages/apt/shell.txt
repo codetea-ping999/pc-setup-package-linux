@@ -2,4 +2,4 @@
 bat
 fzf
 tmux
-chezmoi
+chezmoi optional

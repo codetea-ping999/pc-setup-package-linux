@@ -69,6 +69,7 @@ esac
 
 declare -a packages=()
 declare -A seen=()
+declare -A optional=()
 for profile in "${selected_profiles[@]}"; do
   file="$script_dir/packages/$manager/$profile.txt"
   if [[ ! -f "$file" ]]; then
@@ -79,6 +80,12 @@ for profile in "${selected_profiles[@]}"; do
     line="${line%%#*}"
     read -r package extra <<< "$line"
     if [[ -z "${package:-}" ]]; then continue; fi
+    # A package may be marked `optional` (e.g. `chezmoi optional`): it is installed only when the
+    # package manager can find it, and skipped with a notice otherwise.
+    if [[ "${extra:-}" == "optional" ]]; then
+      optional["$package"]=1
+      extra=""
+    fi
     if [[ -n "${extra:-}" || ! "$package" =~ ^[A-Za-z0-9][A-Za-z0-9+._-]*$ ]]; then
       printf 'Invalid package entry in %s: %s\n' "$file" "$line" >&2
       exit 1
@@ -97,6 +104,10 @@ printf 'Packages (%s): %s\n' "${#packages[@]}" "${packages[*]}"
 if [[ "$list_only" == true ]]; then
   printf '%s\n' "${packages[@]}"
   exit 0
+fi
+
+if [[ "${#optional[@]}" -gt 0 ]]; then
+  printf 'Optional (skipped if the repository does not provide them): %s\n' "${!optional[*]}"
 fi
 
 if [[ "$dry_run" == true ]]; then
@@ -136,9 +147,23 @@ if [[ "$assume_yes" == true ]]; then
   esac
 fi
 
+if [[ "$manager" == apt ]]; then
+  # Official repositories of some releases (e.g. Ubuntu 24.04) lack awscli or chezmoi; one missing
+  # package would abort the whole transaction, so drop unavailable optional ones up front.
+  "${privilege[@]}" apt-get update
+  available=()
+  for package in "${packages[@]}"; do
+    if [[ -v optional["$package"] ]] && ! apt-cache show "$package" >/dev/null 2>&1; then
+      printf 'Skipping optional package not available on this release: %s (install it another way, e.g. snap or the upstream installer)\n' "$package" >&2
+    else
+      available+=("$package")
+    fi
+  done
+  packages=("${available[@]}")
+fi
+
 case "$manager" in
   apt)
-    "${privilege[@]}" apt-get update
     "${privilege[@]}" apt-get install "${confirmation[@]}" -- "${packages[@]}"
     ;;
   dnf) "${privilege[@]}" dnf install "${confirmation[@]}" -- "${packages[@]}" ;;

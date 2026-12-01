@@ -76,3 +76,7 @@ GitHub Actions で Bash 構文と3種類すべてのマニフェストのドラ�
 - [geerlingguy/mac-dev-playbook](https://github.com/geerlingguy/mac-dev-playbook) — 再現可能なワークステーション構築と CI
 
 設計思想を参考にした独立実装です。外部のスクリプトや設定のコピーはしていません。`shell` は dotfiles やプロンプト設定を自動適用しません。
+
+## オプション扱いのパッケージ
+
+`packages/<manager>/<profile>.txt` の行末に `optional` を付けると（例: `chezmoi optional`）、そのパッケージは「リポジトリに存在する場合だけ」導入されます。Ubuntu 24.04 の公式リポジトリにない `awscli` と `chezmoi` に使っています。見つからなかった場合は警告を出して飛ばし、ほかのパッケージの導入は続けます。別の方法（snap や公式インストーラー）で入れてください。現在は apt のみ、導入前に `apt-cache show` で確認します。
