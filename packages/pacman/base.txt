@@ -1,0 +1,8 @@
+git
+curl
+wget
+ca-certificates
+jq
+ripgrep
+fd
+unzip

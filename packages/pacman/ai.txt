@@ -1,0 +1,4 @@
+# Available in Arch repositories; GPU setup remains manual.
+python-pip
+python-pipx
+ollama
