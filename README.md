@@ -1,30 +1,41 @@
 # Linux PC Setup Package
 
-Linux の IT エンジニア向けに、**APT (Debian/Ubuntu)、DNF (Fedora)、pacman (Arch)** の公式に設定されたリポジトリからツールを導入するセットアップです。追加の第三者リポジトリや外部のインストールスクリプトは登録・実行しません。
+Preview a tool list for Debian/Ubuntu, Fedora or Arch using the matching package catalog.
 
-## Quick start
+Debian・Ubuntu、Fedora、Arch 向けのツールをパッケージ管理ツール別に確認できます。
+
+![Linux setup diagram / 説明図 — Bash · APT · DNF · pacman](docs/setup.svg)
+
+## Preview / 導入前の確認
+
+Use Git and Bash. Review the [script](install.sh) and [catalog](packages/). The last two commands preview `base` + `dev` and list the `fullstack` preset without installing packages.
+
+[スクリプト](install.sh)と[一覧](packages/)を確認してください。末尾の2行は基本・開発ツールの導入予定と `fullstack` の内容を表示するだけです。
 
 ```bash
 git clone https://github.com/codetea-ping999/pc-setup-package-linux.git
 cd pc-setup-package-linux
-
-# 予定を確認（変更は行わない）
 ./install.sh --dry-run base dev
-
-# 基本＋開発ツールを導入
-./install.sh base dev
-
-# 全プロファイルを導入（対話を省く場合のみ --yes）
-./install.sh --yes all
-
-# 別のマネージャーの計画も確認可能（実行はしない）
-./install.sh --manager pacman --dry-run all
-
-# 用途別プリセットとパッケージ一覧
-./install.sh --preset ai-lab --dry-run
-./install.sh --preset fullstack
 ./install.sh --preset fullstack --list
 ```
+
+## Install / 実際のインストール
+
+Bash detects apt-get, dnf or pacman in that order. Override detection with e.g. `--manager apt`. Installation uses configured repositories and requires root or sudo. APT refreshes its index and checks optional entries only during installation. Only the pacman AI list includes Ollama. GPU drivers and WSL setup are separate.
+
+実際の導入には root または sudo が必要です。APT の optional 項目は導入時に確認します。Ollama を含むのは pacman のみです。
+
+**Apply the first preview only / 最初に確認した基本・開発ツールを導入**
+
+```bash
+./install.sh base dev
+```
+
+## Selection / 選び方
+
+The default is `base`. Choose individual profiles or one preset. `all` selects all six profiles. Use `--yes` to skip manager prompts only after review. A preview reads local files and cannot confirm package availability.
+
+省略時は `base` のみです。個別指定とプリセットは併用できません。`all` は全6種類です。プレビューでは配布状況まで確認できません。
 
 ## Profiles
 
@@ -41,11 +52,11 @@ APT は `fd` が `fdfind` という名前で起動する場合があります。
 
 ### Presets
 
-| Preset | 含まれるプロファイル | 想定用途 |
+| Preset | Profiles / 含まれるプロファイル | 想定用途 |
 | --- | --- | --- |
 | `minimal` | base | 基本 CLI 環境 |
 | `fullstack` | base + dev + cloud + shell | Web/バックエンド・インフラ開発 |
-| `ai-lab` | base + dev + ai + security + shell | ローカル AI・安全な検証環境 |
+| `ai-lab` | base + dev + ai + security + shell | ローカル AI・検証用ツール |
 
 `--preset` と個別プロファイルは同時指定できません。`--list` はインストール予定のパッケージ名を表示するだけです。Ubuntu/Debian では `bat` が `batcat` という名前で起動する場合があります。
 
@@ -79,4 +90,4 @@ GitHub Actions で Bash 構文と3種類すべてのマニフェストのドラ�
 
 ## オプション扱いのパッケージ
 
-`packages/<manager>/<profile>.txt` の行末に `optional` を付けると（例: `chezmoi optional`）、そのパッケージは「リポジトリに存在する場合だけ」導入されます。Ubuntu 24.04 の公式リポジトリにない `awscli` と `chezmoi` に使っています。見つからなかった場合は警告を出して飛ばし、ほかのパッケージの導入は続けます。別の方法（snap や公式インストーラー）で入れてください。現在は apt のみ、導入前に `apt-cache show` で確認します。
+`packages/<manager>/<profile>.txt` の行末に `optional` を付けると（例: `chezmoi optional`）、そのパッケージは「リポジトリに存在する場合だけ」導入されます。Ubuntu 24.04 の公式リポジトリで取得できない場合がある `awscli` と `chezmoi` に使っています。見つからなかった場合は警告を出して飛ばし、ほかのパッケージの導入は続けます。別の方法（snap や公式インストーラー）で入れてください。現在は apt のみ、導入前に `apt-cache show` で確認します。

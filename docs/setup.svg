@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" font-family="Segoe UI,Arial,sans-serif">
+<title>Linux setup diagram</title>
+<rect width="1200" height="300" rx="24" fill="#101d33"/>
+<path d="M490 150H610M540 62V238M540 62H610M540 238H610" fill="none" stroke="#ffbc62" stroke-width="3"/>
+<circle cx="540" cy="150" r="8" fill="#ffbc62"/>
+<text x="48" y="62" fill="#ffbc62" font-size="23" font-weight="700" letter-spacing="4">PC SETUP   /   01</text>
+<text x="44" y="166" fill="white" font-size="82" font-weight="700">Linux</text>
+<text x="48" y="236" fill="#c8d6ef" font-size="34">Bash</text>
+<rect x="610" y="27" width="545" height="70" rx="14" fill="#213451"/>
+<text x="638" y="72" font-size="30" font-weight="700" fill="#ffbc62">APT</text>
+<text x="1126" y="71" font-size="26" text-anchor="end" fill="white">Debian / Ubuntu</text>
+<rect x="610" y="115" width="545" height="70" rx="14" fill="#213451"/>
+<text x="638" y="160" font-size="30" font-weight="700" fill="#ffbc62">DNF</text>
+<text x="1126" y="159" font-size="26" text-anchor="end" fill="white">Fedora</text>
+<rect x="610" y="203" width="545" height="70" rx="14" fill="#213451"/>
+<text x="638" y="248" font-size="30" font-weight="700" fill="#ffbc62">pacman</text>
+<text x="1126" y="247" font-size="26" text-anchor="end" fill="white">Arch</text>
+</svg>
